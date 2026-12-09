@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TESTER WORLD | VICE EDITION</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <header>
+        <nav>
+            <div class="brand">
+                <img src="logo.png" alt="Logo" class="nav-logo">
+                <span class="brand-name">TESTER <span>WORLD</span></span>
+            </div>
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#missions">المهام</a></li>
+                <li><a href="download.html">تحميل اللانشر</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="home" class="hero">
+        <div class="hero-box">
+            <img src="logo.png" alt="Tester World Logo" class="big-logo">
+            
+            <div class="vi-badge">WELCOME TO VICE</div>
+            <h1 class="gta-title">TESTER WORLD</h1>
+            <p class="hero-desc">ادخل عالم التجربة والاختبار بلا حدود.. الدقة، السرعة، والاحترافية تحت سماء فايس سيتي.</p>
+            
+            <div class="hero-btns">
+                <a href="download.html" class="btn-primary" style="text-decoration: none;">تنزيل اللانشر الآن</a>
+                <a href="#missions" class="btn-secondary">استكشف العالم</a>
+            </div>
+        </div>
+    </main>
+
+    <section id="missions" class="missions-section">
+        <h2 class="section-heading">المهام المتاحة <span>// MISSIONS</span></h2>
+        
+        <div class="cards-grid">
+            <div class="gta-card">
+                <span class="mission-num">MISSION 01</span>
+                <h3>اختبار الأداء والسرعة</h3>
+                <p>فحص الأنظمة والبرمجيات تحت أقصى ضغط لضمان ثبات وسرعة خارقة بدون أي تقطيع.</p>
+            </div>
+
+            <div class="gta-card">
+                <span class="mission-num">MISSION 02</span>
+                <h3>صيد الثغرات (BUG HUNT)</h3>
+                <p>تتبع الأخطاء المخفية والمشاكل البرمجية وتصفيتها بالكامل قبل الإطلاق الرسمي.</p>
+            </div>
+
+            <div class="gta-card">
+                <span class="mission-num">MISSION 03</span>
+                <h3>تجربة المستخدم (UX)</h3>
+                <p>محاكاة تجربة اللاعب والمستخدم الحقيقي لضمان واجهة سلسة وممتعة لأبعد حد.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>TESTER WORLD &copy; 2026 | ALL RIGHTS RESERVED</p>
+    </footer>
+
+    <!-- مشغل الموسيقى الخلفية بصيغة M4A -->
+    <audio id="bgMusic" autoplay loop>
+    <source src="music.m4a" type="audio/mp4">
+    </audio>
+    
+    <button id="musicToggle" class="music-btn" title="تشغيل / إيقاف الموسيقى">
+    🔊 إيقاف الموسيقى
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
