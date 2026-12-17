@@ -1,57 +1,49 @@
-const bgMusic = document.getElementById('bgMusic');
+const viewButtons = document.querySelectorAll('[data-view]');
+const panels = document.querySelectorAll('[data-panel]');
+const music = document.getElementById('bgMusic');
 const musicToggle = document.getElementById('musicToggle');
-const downloadBtn = document.getElementById('downloadBtn');
-let isPlaying = false;
 
-if (bgMusic) {
-    bgMusic.volume = 0.5;
-}
+function showView(selectedView) {
+    const viewExists = Array.from(panels).some((panel) => panel.dataset.panel === selectedView);
+    if (!viewExists) return;
 
-// دالة لتشغيل الموسيقى وتحديث شكل الزر
-function startMusic() {
-    if (!bgMusic || isPlaying) return;
-    bgMusic.play().then(() => {
-        isPlaying = true;
-        if (musicToggle) musicToggle.innerHTML = '🔊 إيقاف الموسيقى';
-    }).catch(() => {
-        // في حال منع المتصفح التشغيل التلقائي الصارم، ننتظر أول حركة أو لمسة
-        isPlaying = false;
-        if (musicToggle) musicToggle.innerHTML = '🔇 تشغيل الموسيقى';
+    panels.forEach((panel) => {
+        panel.hidden = panel.dataset.panel !== selectedView;
     });
-}
-
-// محاولة التشغيل التلقائي فور تحميل الصفحة
-window.addEventListener('DOMContentLoaded', startMusic);
-window.addEventListener('load', startMusic);
-
-// زر الإيقاف والتشغيل اليدوي
-if (musicToggle) {
-    musicToggle.addEventListener('click', function(e) {
-        e.stopPropagation(); // منع تداخل الضغطات
-        if (isPlaying) {
-            bgMusic.pause();
-            musicToggle.innerHTML = '🔇 تشغيل الموسيقى';
-            isPlaying = false;
+    document.querySelectorAll('.sidebar [data-view]').forEach((option) => {
+        const isActive = option.dataset.view === selectedView;
+        option.classList.toggle('is-active', isActive);
+        if (isActive) {
+            option.setAttribute('aria-current', 'page');
         } else {
-            bgMusic.play();
-            musicToggle.innerHTML = '🔊 إيقاف الموسيقى';
-            isPlaying = true;
+            option.removeAttribute('aria-current');
         }
     });
 }
 
-// خطة بديلة: إذا حظر المتصفح الصوت التلقائي، يشتغل فوراً بأول لمسة أو تحريك بالصفحة
-['click', 'touchstart', 'keydown', 'scroll'].forEach(event => {
-    document.addEventListener(event, function unlockAudio() {
-        if (!isPlaying && bgMusic && bgMusic.paused) {
-            startMusic();
-        }
-        document.removeEventListener(event, unlockAudio);
-    }, { once: true });
+viewButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+        showView(button.dataset.view);
+    });
 });
 
-if (downloadBtn) {
-    downloadBtn.addEventListener('click', function() {
-        alert('بدأ تحميل لانشر Tester World! تفقد مجلد التنزيلات في جهازك.');
+showView(window.location.hash === '#jill' ? 'jill' : 'home');
+
+if (music && musicToggle) {
+    music.volume = 0.5;
+    musicToggle.addEventListener('click', () => {
+        if (music.paused) {
+            music.play().then(() => {
+                musicToggle.textContent = 'إيقاف الموسيقى';
+                musicToggle.setAttribute('aria-pressed', 'true');
+            }).catch(() => {
+                musicToggle.textContent = 'تعذر تشغيل الموسيقى';
+                musicToggle.setAttribute('aria-pressed', 'false');
+            });
+        } else {
+            music.pause();
+            musicToggle.textContent = 'تشغيل الموسيقى';
+            musicToggle.setAttribute('aria-pressed', 'false');
+        }
     });
 }

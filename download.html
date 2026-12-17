@@ -3,73 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تحميل اللانشر | TESTER WORLD</title>
+    <meta name="theme-color" content="#090d18">
+    <title>تحميل اللانشر | Tester World</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://googleapis.com" rel="stylesheet">
 </head>
 <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
 
-    <div class="bg-overlay"></div>
-
-    <header>
-        <nav>
-            <div class="brand">
-                <a href="index.html" style="display:flex; align-items:center; gap:15px; text-decoration:none; color:inherit;">
-                    <img src="logo.png" alt="Logo" class="nav-logo">
-                    <span class="brand-name">TESTER <span>WORLD</span></span>
-                </a>
-            </div>
-            <ul>
-                <li><a href="index.html">العودة للرئيسية</a></li>
-            </ul>
-        </nav>
+    <header class="topbar">
+        <a class="brand" href="index.html" aria-label="Tester World - الرئيسية">
+            <img src="logo.png" alt="" class="brand-logo">
+            <span class="brand-name">TESTER <b>WORLD</b></span>
+        </a>
+        <a class="topbar-label" href="index.html">العودة إلى الرئيسية <span aria-hidden="true">↗</span></a>
     </header>
 
-    <main class="hero">
-        <div class="hero-box" style="max-width: 750px;">
-            <img src="logo.png" alt="Tester World Logo" class="big-logo" style="width: 180px;">
-            
-            <div class="vi-badge">OFFICIAL LAUNCHER</div>
-            <h1 class="gta-title" style="font-size: 3.8rem;">DOWNLOAD LAUNCHER</h1>
-            <p class="hero-desc">حمّل لانشر Tester World الرسمي للوصول الفوري إلى السيرفرات، التحديثات التلقائية، وأحدث الإضافات.</p>
-
-            <div class="launcher-specs">
-                <div class="spec-item">
-                    <span>النظام</span>
-                    <strong>Windows 10 / 11 (64-bit)</strong>
-                </div>
-                <div class="spec-item">
-                    <span>الإصدار</span>
-                    <strong>v1.0 (Vice Build)</strong>
-                </div>
-                <div class="spec-item">
-                    <span>الصيغة</span>
-                    <strong>Launcher.zip</strong>
-                </div>
+    <main class="dashboard download-dashboard">
+        <aside class="sidebar" aria-label="القائمة الرئيسية">
+            <p class="sidebar-heading">مساحة العمل</p>
+            <a class="nav-option nav-link" href="index.html">
+                <span class="nav-index">01</span>
+                <span>نظرة عامة</span>
+                <span class="nav-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="nav-option nav-link" href="index.html#jill">
+                <span class="nav-index">02</span>
+                <span>مضيفات PS4</span>
+                <span class="nav-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="nav-option nav-link is-active" href="download.html" aria-current="page">
+                <span class="nav-index">03</span>
+                <span>تحميل اللانشر</span>
+                <span class="nav-arrow" aria-hidden="true">←</span>
+            </a>
+            <div class="sidebar-note">
+                <span class="note-mark">TW</span>
+                <p>منصتك، بطريقتك.<br><strong>Tester World</strong></p>
             </div>
+        </aside>
 
-            <div class="hero-btns" style="margin-top: 30px;">
-                <a href="https://drive.google.com/file/d/1tY30OknUq3bRd2dtS8t6fbBgUr_7rh93/view?usp=sharingtyle="text-decoration: none; display: inline-block;">
-                    تنزيل اللانشر الآن (ZIP)
-                </a>
-                <a href="index.html" class="btn-secondary">رجوع</a>
+        <section class="main-panel download-panel">
+            <div class="eyebrow"><span class="eyebrow-line"></span> TESTER WORLD / DOWNLOADS</div>
+            <div class="hero-copy">
+                <p class="welcome-kicker">بوابة التنزيل</p>
+                <h1>TESTER <span>LAUNCHER</span></h1>
+                <p class="hero-description">تفاصيل اللانشر الرسمي ورابط التنزيل المتاح.</p>
             </div>
-        </div>
+            <div class="overview-grid download-specs">
+                <article class="overview-card">
+                    <p class="card-label">النظام</p>
+                    <h2>Windows 10 / 11</h2>
+                    <p class="card-description">نسخة 64-bit</p>
+                </article>
+                <article class="overview-card">
+                    <p class="card-label">الإصدار</p>
+                    <h2>v1.0</h2>
+                    <p class="card-description">Vice Build · ZIP</p>
+                </article>
+            </div>
+            <a class="download-action" href="https://drive.google.com/file/d/1dZFlduECZaL7WQhWLC5MHA3rH0dRpr3m/view?usp=sharing" rel="noopener noreferrer">
+                تنزيل اللانشر الآن <span aria-hidden="true">↗</span>
+            </a>
+        </section>
     </main>
 
-    <footer>
-        <p>TESTER WORLD &copy; 2026 | LAUNCHER PORTAL</p>
+    <footer class="site-footer">
+        <span>TESTER WORLD <span class="footer-divider">/</span> © 2026</span>
+        <span>LAUNCHER PORTAL</span>
     </footer>
-
-    <!-- مشغل الموسيقى الخلفية بصيغة M4A -->
-    <audio id="bgMusic" autoplay loop>
-    <source src="music.m4a" type="audio/mp4">
-    </audio>
-
-    <button id="musicToggle" class="music-btn" title="تشغيل / إيقاف الموسيقى">
-    🔊 إيقاف الموسيقى
-    </button>
-
-    <script src="script.js"></script>
 </body>
 </html>

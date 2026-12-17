@@ -3,80 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TESTER WORLD | VICE EDITION</title>
+    <meta name="theme-color" content="#090d18">
+    <title>Tester World | Console Hub</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://googleapis.com" rel="stylesheet">
 </head>
 <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
 
-    <div class="bg-overlay"></div>
-
-    <header>
-        <nav>
-            <div class="brand">
-                <img src="logo.png" alt="Logo" class="nav-logo">
-                <span class="brand-name">TESTER <span>WORLD</span></span>
-            </div>
-            <ul>
-                <li><a href="#home">الرئيسية</a></li>
-                <li><a href="#missions">المهام</a></li>
-                <li><a href="download.html">تحميل اللانشر</a></li>
-            </ul>
-        </nav>
+    <header class="topbar">
+        <a class="brand" href="index.html" aria-label="Tester World - الرئيسية">
+            <img src="logo.png" alt="" class="brand-logo">
+            <span class="brand-name">TESTER <b>WORLD</b></span>
+        </a>
+        <div class="topbar-label"><span class="status-dot"></span> CONSOLE HUB</div>
     </header>
 
-    <main id="home" class="hero">
-        <div class="hero-box">
-            <img src="logo.png" alt="Tester World Logo" class="big-logo">
-            
-            <div class="vi-badge">WELCOME TO VICE</div>
-            <h1 class="gta-title">TESTER WORLD</h1>
-            <p class="hero-desc">ادخل عالم التجربة والاختبار بلا حدود.. الدقة، السرعة، والاحترافية تحت سماء فايس سيتي.</p>
-            
-            <div class="hero-btns">
-                <a href="download.html" class="btn-primary" style="text-decoration: none;">تنزيل اللانشر الآن</a>
-                <a href="#missions" class="btn-secondary">استكشف العالم</a>
+    <main class="dashboard">
+        <aside class="sidebar" aria-label="القائمة الرئيسية">
+            <p class="sidebar-heading">مساحة العمل</p>
+            <button class="nav-option is-active" type="button" data-view="home" aria-current="page">
+                <span class="nav-index">01</span>
+                <span>نظرة عامة</span>
+                <span class="nav-arrow" aria-hidden="true">←</span>
+            </button>
+            <button class="nav-option" type="button" data-view="jill">
+                <span class="nav-index">02</span>
+                <span>مضيفات PS4</span>
+                <span class="nav-arrow" aria-hidden="true">←</span>
+            </button>
+            <a class="nav-option nav-link" href="download.html">
+                <span class="nav-index">03</span>
+                <span>تحميل اللانشر</span>
+                <span class="nav-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="sidebar-note">
+                <span class="note-mark">TW</span>
+                <p>منصتك، بطريقتك.<br><strong>Tester World</strong></p>
             </div>
-        </div>
+        </aside>
+
+        <section class="main-panel" aria-live="polite">
+            <section class="view-panel" data-panel="home">
+                <div class="eyebrow"><span class="eyebrow-line"></span> WELCOME TO YOUR SPACE</div>
+                <div class="hero-copy">
+                    <p class="welcome-kicker">أهلاً بك في</p>
+                    <h1>TESTER <span>WORLD</span></h1>
+                    <p class="hero-description">مساحتك لمتابعة الأدوات والمحتوى الخاص بك، بتجربة مرتبة وواضحة.</p>
+                </div>
+
+                <div class="overview-grid">
+                    <article class="overview-card">
+                        <span class="card-icon">01</span>
+                        <p class="card-label">مساحة مميزة</p>
+                        <h2>مضيفات PS4</h2>
+                        <p class="card-description">روابط مباشرة للإصدارات الموجودة في المشروع للاختبار المحلي.</p>
+                        <button class="text-action" type="button" data-view="jill">فتح المضيفات <span aria-hidden="true">←</span></button>
+                    </article>
+                    <article class="overview-card">
+                        <span class="card-icon card-icon-alt">02</span>
+                        <p class="card-label">للوصول السريع</p>
+                        <h2>لانشر Tester World</h2>
+                        <p class="card-description">تفاصيل الإصدار ورابط التنزيل في صفحة اللانشر.</p>
+                        <a class="text-action" href="download.html">فتح صفحة التنزيل <span aria-hidden="true">←</span></a>
+                    </article>
+                </div>
+                <p class="panel-footnote"><span class="status-dot"></span> واجهة Tester World الجديدة جاهزة</p>
+            </section>
+
+            <section class="view-panel jill-panel" data-panel="jill" hidden>
+                <div class="eyebrow"><span class="eyebrow-line"></span> FEATURE SPACE / 02</div>
+                <div class="jill-card">
+                    <div class="jill-topline">
+                        <span class="platform-tag">PLAYSTATION 4</span>
+                        <span class="jill-number">02 — TW</span>
+                    </div>
+                    <p class="welcome-kicker">مضيفات الاختبار المحلية</p>
+                    <h1>PS4 <span>HOSTS</span></h1>
+                    <p class="hero-description">اختر إصدار المنصة لفتح المضيف المناسب.</p>
+                    <div class="host-links">
+                        <a href="505/index.html">5.05 FW</a>
+                        <a href="672/index.html">6.72 FW</a>
+                        <a href="672goldhen/index.html">6.72 GoldHEN</a>
+                        <a href="900goldhen/index.html">9.00 GoldHEN</a>
+                        <a href="900v3/index.html">9.00 FW v3</a>
+                        <a href="g2all/index.html">GoldHEN 5.05–14.02</a>
+                        <a href="restore/index.html">Restore Hosts</a>
+                    </div>
+                    <button class="button-secondary" type="button" data-view="home">العودة إلى الرئيسية <span aria-hidden="true">←</span></button>
+                </div>
+            </section>
+        </section>
     </main>
 
-    <section id="missions" class="missions-section">
-        <h2 class="section-heading">المهام المتاحة <span>// MISSIONS</span></h2>
-        
-        <div class="cards-grid">
-            <div class="gta-card">
-                <span class="mission-num">MISSION 01</span>
-                <h3>اختبار الأداء والسرعة</h3>
-                <p>فحص الأنظمة والبرمجيات تحت أقصى ضغط لضمان ثبات وسرعة خارقة بدون أي تقطيع.</p>
-            </div>
-
-            <div class="gta-card">
-                <span class="mission-num">MISSION 02</span>
-                <h3>صيد الثغرات (BUG HUNT)</h3>
-                <p>تتبع الأخطاء المخفية والمشاكل البرمجية وتصفيتها بالكامل قبل الإطلاق الرسمي.</p>
-            </div>
-
-            <div class="gta-card">
-                <span class="mission-num">MISSION 03</span>
-                <h3>تجربة المستخدم (UX)</h3>
-                <p>محاكاة تجربة اللاعب والمستخدم الحقيقي لضمان واجهة سلسة وممتعة لأبعد حد.</p>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <p>TESTER WORLD &copy; 2026 | ALL RIGHTS RESERVED</p>
+    <footer class="site-footer">
+        <span>TESTER WORLD <span class="footer-divider">/</span> © 2026</span>
+        <span>MADE FOR YOUR SPACE</span>
     </footer>
 
-    <!-- مشغل الموسيقى الخلفية بصيغة M4A -->
-    <audio id="bgMusic" autoplay loop>
-    <source src="music.m4a" type="audio/mp4">
+    <audio id="bgMusic" loop preload="none">
+        <source src="music.m4a" type="audio/mp4">
     </audio>
-    
-    <button id="musicToggle" class="music-btn" title="تشغيل / إيقاف الموسيقى">
-    🔊 إيقاف الموسيقى
-    </button>
-
+    <button id="musicToggle" class="music-btn" type="button" aria-pressed="false">تشغيل الموسيقى</button>
     <script src="script.js"></script>
 </body>
 </html>
