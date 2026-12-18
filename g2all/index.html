@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar" dir="rtl">
 <head>
-<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</title>
+<meta charset="UTF-8">
+<title>PS4 GoldHEN - 5.05 و7.00 إلى 14.02</title>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -10,7 +11,19 @@ var uaFull = navigator.userAgent;
 var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
 var isPS4 = match !== null;
 var fwVersion = isPS4 ? match[1] : "Unknown";
-var fwNum = parseFloat(fwVersion);
+var fwNum = isPS4 ? Number(fwVersion) : 0;
+
+function is505Family() {
+    return fwNum == 5.05 || fwNum == 5.07;
+}
+
+function is700Family() {
+    return fwNum >= 7.00 && fwNum <= 8.52;
+}
+
+function isWobKotFamily() {
+    return fwNum >= 9.00 && fwNum <= 14.02;
+}
 
 function onScriptError() {
     msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
@@ -21,12 +34,12 @@ if (!isPS4) {
         msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
     });
 } else {
-    if (window.applicationCache.status == '0') {
-        if (fwNum == 5.05 || fwNum == 5.07) {
+    if (window.applicationCache.status == 0) {
+        if (is505Family()) {
             window.location.replace("cache505.html");
-        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+        } else if (is700Family()) {
             window.location.replace("cache700.html");
-        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+        } else if (isWobKotFamily()) {
             window.location.replace("cachewobkot.html");
         } else {
             document.addEventListener("DOMContentLoaded", () => {
@@ -34,20 +47,20 @@ if (!isPS4) {
             });
         }
     } else {
-        if (fwNum == 5.05 || fwNum == 5.07) {
+        if (is505Family()) {
             var script = document.createElement('script');
             script.src = "505/exploit.js";
             script.onerror = onScriptError;
             document.head.appendChild(script);
         }
-        else if (fwNum >= 7.00 && fwNum <= 8.52) {
+        else if (is700Family()) {
             var script = document.createElement('script');
             script.type = 'module';
             script.src = "700/alert.js";
             script.onerror = onScriptError;
             document.head.appendChild(script);
         }
-        else if (fwNum >= 9.00 && fwNum <= 14.02) {
+        else if (isWobKotFamily()) {
             var script = document.createElement('script');
             script.src = "wobkot/main.js";
             script.onerror = onScriptError;
