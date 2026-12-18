@@ -2,10 +2,35 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PS4 GoldHEN - 5.05 و7.00 إلى 14.02</title>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="g2all.css">
 </head>
 <body>
+<main class="gh-shell">
+    <div class="gh-topline">
+        <span class="gh-brand">TESTER WORLD</span>
+        <span class="gh-version">GOLDHEN 2.4B18.14</span>
+    </div>
+    <section class="gh-card">
+        <div class="gh-content">
+            <p class="gh-kicker">PLAYSTATION 4 HOST</p>
+            <h1 class="gh-title">GoldHEN <span>Auto Host</span></h1>
+            <div class="gh-status">
+                <span class="gh-status-dot" aria-hidden="true"></span>
+                <p class="gh-status-text" id="msgs">Loading GoldHEN v2.4b18.14... Please Wait</p>
+            </div>
+            <div class="gh-progress" aria-hidden="true">
+                <div class="gh-progress-bar"></div>
+            </div>
+            <pre id="console"></pre>
+        </div>
+    </section>
+    <footer class="gh-footer">
+        <span>الإصدارات المدعومة: 5.05 / 7.00–14.02</span>
+        <a class="gh-back" href="../index.html">العودة للرئيسية</a>
+    </footer>
+</main>
 <script>
 var uaFull = navigator.userAgent;
 var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
@@ -31,7 +56,7 @@ function onScriptError() {
 
 if (!isPS4) {
     document.addEventListener("DOMContentLoaded", () => {
-        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
+        msgs.innerHTML = "هذه الصفحة مخصصة لجهاز PS4 بإصدار 5.05 أو 7.00 إلى 14.02";
     });
 } else {
     if (window.applicationCache.status == 0) {
@@ -68,13 +93,6 @@ if (!isPS4) {
         }
     }
 }
-</script>
-<h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</h1>
-<hr>
-<br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Loading GoldHEN v2.4b18.14... Please Wait</h1>
-<h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc ...</h1>
-<script>
 </script>
 </body>
 </html>

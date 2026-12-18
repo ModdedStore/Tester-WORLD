@@ -1,22 +1,31 @@
 <!DOCTYPE html>
 <html manifest="wobkot.manifest">
 <head>
-<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</title>
-<link rel="stylesheet" href="../style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تثبيت ذاكرة GoldHEN للإصدارات 9.00–14.02</title>
+<link rel="stylesheet" href="g2all.css">
 </head>
 <body>
+<main class="gh-shell">
+    <div class="gh-topline"><span class="gh-brand">TESTER WORLD</span><span class="gh-version">OFFLINE CACHE</span></div>
+    <section class="gh-card">
+        <div class="gh-content">
+            <p class="gh-kicker">PLAYSTATION 4 / 9.00–14.02</p>
+            <h1 class="gh-title">GoldHEN <span>Cache</span></h1>
+            <div class="gh-status"><span class="gh-status-dot" aria-hidden="true"></span><p class="gh-status-text" id="msgs">Starting Cache Installation...</p></div>
+            <div class="gh-progress" aria-hidden="true"><div class="gh-progress-bar" id="cacheProgress"></div></div>
+        </div>
+    </section>
+    <footer class="gh-footer"><span>بعد اكتمال التثبيت أغلق المتصفح وأعد فتحه.</span><a class="gh-back" href="../index.html">العودة للرئيسية</a></footer>
+</main>
 <script>
-function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Installing Offline Cache: " + Percent + "%";}
-function DisplayCacheProgress(){window.msgs.innerHTML="Cache Installed Successfully ✔";setTimeout(function(){window.msgs.innerHTML="Now Close And Re-Open Your Browser ...";},1500);}
+function DLProgress(e){var percent=e.total ? Math.round(e.loaded / e.total * 100) : 0;document.getElementById("msgs").innerHTML="جاري تثبيت الملفات دون اتصال: " + percent + "%";document.getElementById("cacheProgress").style.width=percent+"%";}
+function DisplayCacheProgress(){document.getElementById("msgs").innerHTML="تم تثبيت ذاكرة التخزين بنجاح ✔";document.getElementById("cacheProgress").style.width="100%";setTimeout(function(){document.getElementById("msgs").innerHTML="أغلق المتصفح وأعد فتحه الآن ...";},1500);}
 window.applicationCache.addEventListener("progress",DLProgress,false);
 window.applicationCache.oncached=function(e){DisplayCacheProgress();};
 window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
-window.applicationCache.onerror=function(e){window.msgs.innerHTML="Error Installing Cache! - Clear and Re-Open Your Browser ...";};
+window.applicationCache.onerror=function(e){document.getElementById("msgs").innerHTML="فشل تثبيت ذاكرة التخزين — امسح بيانات المتصفح وأعد المحاولة";};
 </script>
-<h1>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</h1>
-<hr>
-<br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Starting Cache Installation...</h1>
-<h1 style="margin-top: 43px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc ...</h1>
 </body>
 </html>
