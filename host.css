@@ -1,0 +1,163 @@
+:root {
+    color-scheme: dark;
+    --tw-bg: #090d18;
+    --tw-panel: rgba(15, 23, 39, 0.92);
+    --tw-line: rgba(161, 181, 213, 0.14);
+    --tw-text: #f2f5fb;
+    --tw-muted: #98a6ba;
+    --tw-accent: #60e1c2;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    color: var(--tw-text);
+    background:
+        radial-gradient(circle at 15% 10%, rgba(96, 225, 194, 0.12), transparent 28rem),
+        radial-gradient(circle at 90% 85%, rgba(121, 168, 255, 0.10), transparent 24rem),
+        linear-gradient(145deg, #0d1422 0%, var(--tw-bg) 58%, #0b101a 100%);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    direction: rtl;
+    text-align: center;
+}
+
+body::before {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(rgba(180, 203, 233, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(180, 203, 233, 0.025) 1px, transparent 1px);
+    background-size: 44px 44px;
+    content: "";
+    pointer-events: none;
+}
+
+.tw-host-nav {
+    position: relative;
+    z-index: 20;
+    width: min(1100px, calc(100vw - 28px));
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 14px auto 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--tw-line);
+    border-radius: 12px;
+    background: rgba(8, 12, 21, 0.72);
+    backdrop-filter: blur(14px);
+}
+
+.tw-host-brand,
+.tw-host-back {
+    color: var(--tw-text);
+    text-decoration: none;
+}
+
+.tw-host-brand {
+    font-size: 0.82rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+}
+
+.tw-host-brand b {
+    color: var(--tw-accent);
+}
+
+.tw-host-back {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 12px;
+    border: 1px solid rgba(96, 225, 194, 0.22);
+    border-radius: 8px;
+    background: rgba(96, 225, 194, 0.07);
+    color: var(--tw-accent);
+    font-size: 0.76rem;
+    font-weight: 800;
+}
+
+.tw-host-back:hover {
+    background: rgba(96, 225, 194, 0.14);
+}
+
+body > h1,
+body > br,
+body > hr,
+body > #progress,
+body > #msgs,
+body > #msgs2,
+body > #menu,
+body > #lnx,
+body > #mods {
+    position: relative;
+    z-index: 1;
+}
+
+.page-title,
+body > h1 {
+    max-width: 1100px;
+    margin: 28px auto 12px;
+    color: var(--tw-text);
+    font-size: clamp(1.45rem, 4vw, 2.5rem);
+    font-weight: 900;
+}
+
+hr {
+    width: min(1100px, calc(100vw - 28px));
+    margin: 12px auto;
+    border: 0;
+    border-top: 1px solid var(--tw-line);
+}
+
+.btn,
+button.btn {
+    min-width: 150px;
+    min-height: 42px;
+    margin: 5px;
+    padding: 8px 12px;
+    border: 1px solid rgba(96, 225, 194, 0.20);
+    border-radius: 9px;
+    background: rgba(96, 225, 194, 0.07);
+    color: var(--tw-text);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+}
+
+.btn:hover,
+button.btn:hover {
+    border-color: rgba(96, 225, 194, 0.42);
+    background: rgba(96, 225, 194, 0.14);
+    color: var(--tw-accent);
+}
+
+#menu,
+#lnx,
+#mods,
+#progress,
+#msgs,
+#msgs2 {
+    width: min(1100px, calc(100vw - 28px));
+    margin-right: auto;
+    margin-left: auto;
+}
+
+@media (max-width: 620px) {
+    .tw-host-nav {
+        width: calc(100vw - 16px);
+        margin-top: 8px;
+    }
+
+    .btn,
+    button.btn {
+        min-width: min(170px, 44vw);
+    }
+}
