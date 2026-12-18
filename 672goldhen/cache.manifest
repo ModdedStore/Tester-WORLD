@@ -1,8 +1,13 @@
-CACHE MANIFEST 
+CACHE MANIFEST
 
+CACHE:
 ../style.css
-../waves.svg
+../host.css
+../host-brand.js
 exp_loader.js
 goldhen_2.4b18.14.bin
 index.html
 jb.js
+
+NETWORK:
+*

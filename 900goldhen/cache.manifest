@@ -1,8 +1,10 @@
 CACHE MANIFEST 
 
 CACHE: 
+cache.html
 ../style.css
-../waves.svg
+../host.css
+../host-brand.js
 goldhen_2.4b18.14.bin
 index.html
 int64.js
