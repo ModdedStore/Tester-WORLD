@@ -1,23 +1,24 @@
 <!DOCTYPE html>
 <html manifest="cache.manifest">
 <head>
-<title>PS4 5.05 FW Host v2.5 by GamerHack</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tester World | Offline Cache 5.05</title>
 <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../host.css">
+<script src="../host-brand.js" defer></script>
 </head>
 <body>
 <script>
-history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
-function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Installing Offline Cache: " + Percent + "%";}
-function DisplayCacheProgress(){window.msgs.innerHTML="Cache Installed Successfully ✔";setTimeout(function(){window.msgs.innerHTML="Now Close And Re-Open Your Browser ...";},1500);}
+function DLProgress(e){var percent=e.total ? Math.round(e.loaded/e.total*100) : 0;window.msgs.innerHTML="جاري تثبيت الكاش دون اتصال: " + percent + "%";}
+function DisplayCacheProgress(){window.msgs.innerHTML="تم تثبيت الكاش بنجاح ✔";setTimeout(function(){window.msgs.innerHTML="أغلق المتصفح وأعد فتحه الآن ...";},1500);}
 window.applicationCache.addEventListener("progress",DLProgress,false);
 window.applicationCache.oncached=function(e){DisplayCacheProgress();};
 window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
-window.applicationCache.onerror=function(e){window.msgs.innerHTML="Error Installing Cache! - Clear and Re-Open Your Browser ...";};
+window.applicationCache.onerror=function(e){window.msgs.innerHTML="فشل تثبيت الكاش — امسح بيانات المتصفح وأعد المحاولة";};
 </script>
-<h1>PS4 5.05 FW Host v2.5 by GamerHack</h1>
+<h1 class="page-title">Tester World — PS4 5.05 Offline Cache</h1>
 <hr>
-<br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Starting Cache Installation...</h1>
-<h1 style="margin-top: 105px;">Special Thanks to:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>Leeful<a href="https://twitter.com/SpecterDev" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@SpecterDev</a>SiSTR0<a href="https://twitter.com/Prb29327239" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Prb29327239</a></h1>
+<h1 id="msgs" style="font-size:30px;margin:80px auto 180px;">بدء تثبيت الكاش دون اتصال...</h1>
 </body>
 </html>

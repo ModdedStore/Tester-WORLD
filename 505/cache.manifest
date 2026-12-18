@@ -1,7 +1,11 @@
 CACHE MANIFEST 
 
+CACHE:
+cache.html
+../host.css
+../host-brand.js
+
 ../style.css
-../waves.svg
 app2usb.bin
 arabic-guy100.bin
 arabic-guy127.bin
@@ -41,3 +45,6 @@ WildeModz-1.32.bin
 WildeModz-1.33.bin
 WildeModz-1.38.bin
 WildeModz-1.46.bin
+
+NETWORK:
+*
