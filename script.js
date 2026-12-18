@@ -19,6 +19,10 @@ function showView(selectedView) {
             option.removeAttribute('aria-current');
         }
     });
+
+    if (history.replaceState) {
+        history.replaceState(null, '', selectedView === 'jill' ? '#jill' : window.location.pathname);
+    }
 }
 
 viewButtons.forEach((button) => {
