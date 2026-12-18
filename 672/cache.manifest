@@ -2,7 +2,8 @@ CACHE MANIFEST
 
 CACHE: 
 ../style.css
-../waves.svg
+../host.css
+../host-brand.js
 frontend.js
 goldhen_2.4b18.14.bin
 index.html
