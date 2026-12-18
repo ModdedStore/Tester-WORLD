@@ -1,8 +1,10 @@
 CACHE MANIFEST 
 
 CACHE: 
+cache.html
 ../style.css
-../waves.svg
+../host.css
+../host-brand.js
 app2usb.bin
 backup.bin
 disable-aslr.bin
