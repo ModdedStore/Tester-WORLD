@@ -1,4 +1,4 @@
-# be237_jb4
+# Tester Explore
 
 A static, offline-capable PS4 jailbreak host. It runs a WebKit exploit in the
 console's browser, escalates through a kernel primitive, applies a per-firmware

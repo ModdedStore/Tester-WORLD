@@ -69,7 +69,24 @@ a {
 }
 
 .gh-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     color: var(--gh-accent);
+}
+
+.gh-brand::before {
+    width: 30px;
+    height: 30px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid rgba(96, 225, 194, 0.34);
+    border-radius: 9px;
+    background: linear-gradient(145deg, rgba(96, 225, 194, 0.16), rgba(121, 168, 255, 0.16));
+    color: var(--gh-accent);
+    content: "TE";
+    font-size: 0.65rem;
+    letter-spacing: 0;
 }
 
 .gh-card {
