@@ -61,6 +61,9 @@ body::before {
 }
 
 .tw-host-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
     font-size: 0.82rem;
     font-weight: 900;
     letter-spacing: 0.08em;
@@ -68,6 +71,19 @@ body::before {
 
 .tw-host-brand b {
     color: var(--tw-accent);
+}
+
+.tw-host-mark {
+    width: 34px;
+    height: 34px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid rgba(96, 225, 194, 0.34);
+    border-radius: 10px;
+    background: linear-gradient(145deg, rgba(96, 225, 194, 0.16), rgba(121, 168, 255, 0.16));
+    color: var(--tw-accent);
+    font-size: 0.72rem;
+    letter-spacing: 0;
 }
 
 .tw-host-back {
