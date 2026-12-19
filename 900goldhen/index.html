@@ -31,9 +31,13 @@ function load_poc(){
  req.send();
  req.onreadystatechange = function () {
   if (req.readyState == 4) {
+   if (req.status != 200 || !req.response) {
+    msgs.innerHTML = "تعذر تحميل الحمولة — تحقق من اتصال الموقع والكاش، ثم أعد المحاولة.";
+    return;
+   }
    PLD = req.response;
-   var payload_buffer = chain.syscall(477, 0, PLD.byteLength*4 , 7, 0x1002, -1, 0);
-   var pl = p.array_from_address(payload_buffer, PLD.byteLength*4);
+   var payload_buffer = chain.syscall(477, 0, PLD.byteLength, 7, 0x1002, -1, 0);
+   var pl = p.array_from_address(payload_buffer, PLD.byteLength);
    var padding = new Uint8Array(4 - (req.response.byteLength % 4) % 4);
    var tmp = new Uint8Array(req.response.byteLength + padding.byteLength);
    tmp.set(new Uint8Array(req.response), 0);
