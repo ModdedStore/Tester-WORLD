@@ -95,6 +95,10 @@ async function main() {
 
     version.init();
 
+    if (version.major === 13 && version.minor > 2) {
+      throw new Error(`Firmware ${version} is not supported by the bundled 13.02 exploit files.`);
+    }
+
     switch (version.console) {
       case 4:
         await load_script('wobkot/ps4/impl.js');

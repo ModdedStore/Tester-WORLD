@@ -25,7 +25,8 @@ function DisplayCacheProgress(){document.getElementById("msgs").innerHTML="تم 
 window.applicationCache.addEventListener("progress",DLProgress,false);
 window.applicationCache.oncached=function(e){DisplayCacheProgress();};
 window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
-window.applicationCache.onerror=function(e){document.getElementById("msgs").innerHTML="فشل تثبيت ذاكرة التخزين — امسح بيانات المتصفح وأعد المحاولة";};
+window.applicationCache.onnoupdate=function(e){document.getElementById("msgs").innerHTML="الكاش محمل بالفعل ✔ — أغلق المتصفح وأعد فتحه.";};
+window.applicationCache.onerror=function(e){document.getElementById("msgs").innerHTML="فشل تثبيت ذاكرة التخزين — امسح بيانات المتصفح وأعد المحاولة.";};
 </script>
 </body>
 </html>

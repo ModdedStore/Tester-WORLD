@@ -28,6 +28,7 @@
     </section>
     <footer class="gh-footer">
         <span>الإصدارات المدعومة: 5.05 / 7.00–14.02</span>
+        <a class="gh-back" href="1352/index.html">13.02–13.52 Host</a>
         <a class="gh-back" href="../index.html">العودة للرئيسية</a>
     </footer>
 </main>
@@ -47,7 +48,8 @@ function is700Family() {
 }
 
 function isWobKotFamily() {
-    return fwNum >= 9.00 && fwNum <= 14.02;
+    return (fwNum >= 9.00 && fwNum <= 13.02) ||
+           (fwNum >= 14.00 && fwNum <= 14.02);
 }
 
 function onScriptError() {
