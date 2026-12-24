@@ -1,9 +1,10 @@
 CACHE MANIFEST 
 
-CACHE: 
+CACHE:
+# rev 20261224-goldhen-unified
 g2all.css
 ../style.css
-goldhen_2.4b18.14.bin
+goldhen.bin
 index.html
 505/exploit.js
 

@@ -10,7 +10,7 @@
 <main class="gh-shell">
     <div class="gh-topline">
         <span class="gh-brand">TESTER EXPLORE</span>
-        <span class="gh-version">GOLDHEN 2.4B18.14</span>
+        <span class="gh-version">GOLDHEN 19.3</span>
     </div>
     <section class="gh-card">
         <div class="gh-content">
@@ -18,7 +18,7 @@
             <h1 class="gh-title">GoldHEN <span>Auto Host</span></h1>
             <div class="gh-status">
                 <span class="gh-status-dot" aria-hidden="true"></span>
-                <p class="gh-status-text" id="msgs">Loading GoldHEN v2.4b18.14... Please Wait</p>
+                <p class="gh-status-text" id="msgs">جارٍ تشغيل GoldHEN...</p>
             </div>
             <div class="gh-progress" aria-hidden="true">
                 <div class="gh-progress-bar"></div>
@@ -34,22 +34,31 @@
 </main>
 <script>
 var uaFull = navigator.userAgent;
-var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+var match = uaFull.match(/PlayStation\s+4[\/ ](\d+)\.(\d+)/i);
 var isPS4 = match !== null;
-var fwVersion = isPS4 ? match[1] : "Unknown";
-var fwNum = isPS4 ? Number(fwVersion) : 0;
+var fwMajor = isPS4 ? parseInt(match[1], 10) : 0;
+var fwMinor = isPS4 ? parseInt(match[2], 16) : 0;
+var fwVersion = isPS4
+    ? fwMajor + "." + fwMinor.toString(16).padStart(2, "0")
+    : "Unknown";
+var fwNum = isPS4 ? fwMajor * 100 + fwMinor : 0;
 
 function is505Family() {
-    return fwNum == 5.05 || fwNum == 5.07;
+    return fwMajor == 5 && (fwMinor == 5 || fwMinor == 7);
 }
 
 function is700Family() {
-    return fwNum >= 7.00 && fwNum <= 8.52;
+    return fwMajor >= 7 && fwMajor <= 8;
 }
 
 function isWobKotFamily() {
-    return (fwNum >= 9.00 && fwNum <= 13.02) ||
-           (fwNum >= 14.00 && fwNum <= 14.02);
+    return (fwMajor >= 9 && fwMajor < 13) ||
+           (fwMajor == 13 && fwMinor <= 2) ||
+           (fwMajor >= 14 && fwMajor <= 14);
+}
+
+function is1352Family() {
+    return fwMajor == 13 && fwMinor >= 2;
 }
 
 function onScriptError() {
@@ -68,6 +77,8 @@ if (!isPS4) {
             window.location.replace("cache700.html");
         } else if (isWobKotFamily()) {
             window.location.replace("cachewobkot.html");
+        } else if (is1352Family()) {
+            window.location.replace("1352/index.html");
         } else {
             document.addEventListener("DOMContentLoaded", () => {
                 msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
@@ -92,6 +103,9 @@ if (!isPS4) {
             script.src = "wobkot/main.js";
             script.onerror = onScriptError;
             document.head.appendChild(script);
+        }
+        else if (is1352Family()) {
+            window.location.replace("1352/index.html");
         }
     }
 }

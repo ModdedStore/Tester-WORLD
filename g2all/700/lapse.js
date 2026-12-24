@@ -1876,19 +1876,19 @@ function runPayload(path) {
 }
 
 function hostFail() {
-    msgs.innerHTML = "Failed to Load! Restart Your Console ...";
+    msgs.innerHTML = "فشل التنفيذ المؤقت — اضغط Refresh لإعادة المحاولة";
     msgs.style.color = "yellow";
 }
 
 kexploit().then(() => {
     setTimeout(() => {
         try {
-            runPayload("./goldhen_2.4b18.14.bin");
-            msgs.innerHTML = "GoldHEN v2.4b18.14 Loaded ...";
+            runPayload("./goldhen.bin");
+            msgs.innerHTML = "تم تشغيل GoldHEN بنجاح";
         } catch (e) {
             hostFail();
         }
-    }, 500);
+    }, 50);
 }).catch(() => {
     hostFail();
 });

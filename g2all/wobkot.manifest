@@ -1,10 +1,10 @@
 CACHE MANIFEST 
-# Cache version: 2026-12-19
+# Cache version: 2026-12-24-goldhen-unified
 
 CACHE:
 g2all.css
 ../style.css
-goldhen_2.4b18.14.bin
+goldhen.bin
 index.html
 wobkot/kernel.js
 wobkot/main.js

@@ -49,7 +49,7 @@ function finishUI(ok) {
     m.textContent = ok
       ? "DONE"
       : armedEver
-        ? "Restart your console"
+        ? "اضغط Refresh لإعادة المحاولة"
         : "Refresh the page and run again";
   document.body.className = ok ? "done" : "fail";
 }

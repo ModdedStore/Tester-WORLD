@@ -36,12 +36,12 @@ const logger = {
 
 function hostOk() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) m.innerHTML = "GoldHEN v2.4b18.14 Loaded ...";
+  if (m) m.innerHTML = "GoldHEN Loaded Successfully";
 }
 function hostFail() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
   if (m) {
-    m.innerHTML = "Failed to Load! Restart Your Console ...";
+    m.innerHTML = "فشل التنفيذ المؤقت — اضغط Refresh لإعادة المحاولة";
     m.style.color = "yellow";
   }
 }
@@ -90,7 +90,6 @@ async function load_file(src) {
 
 async function main() {
   try {
-    await new Promise(function (r) { setTimeout(r, 100); });
     await load_script('wobkot/misc.js');
 
     version.init();
