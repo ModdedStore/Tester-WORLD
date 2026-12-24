@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl" manifest="cache.appcache">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GagaNobe | Payload Menu</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0b0d10;
+      color: #c8ced8;
+      font: 16px/1.45 "Segoe UI", Tahoma, sans-serif;
+    }
+    .brand {
+      padding: 18px;
+      text-align: center;
+      border-bottom: 1px solid #1e2732;
+      background: #0e1116;
+      color: #e6ebf2;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    main {
+      width: min(720px, calc(100% - 32px));
+      margin: 32px auto;
+    }
+    h1 { margin: 0 0 6px; }
+    .sub { margin: 0 0 24px; color: #8b95a3; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    button {
+      min-height: 72px;
+      border: 1px solid #26303b;
+      border-radius: 8px;
+      background: #151a21;
+      color: #e6ebf2;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:hover, button:focus {
+      border-color: #7fd0a0;
+      outline: none;
+    }
+    .hen { border-color: #7fd0a0; }
+    .back { display: inline-block; margin-top: 18px; color: #9fb3d0; }
+    .missing { color: #d08a7f; font-size: 14px; }
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="brand">GAGANOBE</div>
+  <main>
+    <h1>Payload Menu</h1>
+    <p class="sub">PS4 13.02–14.02</p>
+    <p id="file-status" class="missing"></p>
+    <div class="grid">
+      <button class="hen" onclick="run('GagaNobe.bin')">تشغيل GagaNobe للاختبار</button>
+      <button onclick="run('0')">Jailbreak بدون Payload</button>
+      <button onclick="location.reload()">تحديث الصفحة</button>
+    </div>
+    <a class="back" href="../index.html">العودة للرئيسية</a>
+  </main>
+  <script>
+    var files = ['GagaNobe.bin'];
+    var statusEl = document.getElementById('file-status');
+
+    Promise.all(files.map(function (name) {
+      return fetch(name, { method: 'HEAD', cache: 'no-store' })
+        .then(function (response) { return response.ok ? null : name; })
+        .catch(function () { return name; });
+    })).then(function (missing) {
+      missing = missing.filter(function (name) { return name; });
+      statusEl.textContent = missing.length
+        ? 'ملف غير موجود: ' + missing.join('، ')
+        : 'GagaNobe جاهز للاختبار.';
+      statusEl.className = missing.length ? 'missing' : 'sub';
+    });
+
+    function run(payload) {
+      location.replace(payload === '0'
+        ? 'jb.html?payload=0'
+        : 'jb.html?payload=' + encodeURIComponent(payload));
+    }
+  </script>
+</body>
+</html>
